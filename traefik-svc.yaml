@@ -1,0 +1,26 @@
+# =========================
+# traefik-svc.yaml
+# =========================
+apiVersion: v1
+kind: Service
+metadata:
+  name: traefik
+  namespace: kube-system
+spec:
+  type: LoadBalancer
+  loadBalancerIP: 192.168.7.252
+  selector:
+    app.kubernetes.io/name: traefik
+    app.kubernetes.io/instance: traefik-kube-system
+  ports:
+    - name: http
+      protocol: TCP
+      port: 80
+      ### kubectl get pods -n kube-system -l app.kubernetes.io/name=traefik -o yaml
+      ### 안되면 꼭 위의 실제 containerPort 확인 필요
+      targetPort: 8000
+    - name: https
+      protocol: TCP
+      port: 443
+      targetPort: 8443
+

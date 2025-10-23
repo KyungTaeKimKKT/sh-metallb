@@ -1,0 +1,40 @@
+# =========================
+# pool_advertise_config.yaml
+# 설치시, 
+# =========================
+apiVersion: metallb.io/v1beta1
+kind: IPAddressPool
+metadata:
+  name: vip-pool
+  namespace: metallb-system
+spec:
+  addresses:
+  #- 192.168.7.250/32
+  - 192.168.7.250-192.168.7.254
+  # - 192.168.7.251/32 ## 단일 ip
+  autoAssign: true
+
+---
+apiVersion: metallb.io/v1beta1
+kind: L2Advertisement
+metadata:
+  name: vip-l2
+  namespace: metallb-system
+spec:
+  ipAddressPools:
+  - vip-pool
+
+
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  namespace: metallb-system
+  name: config
+data:
+  config: |
+    address-pools:
+    - name: vip-pool
+      protocol: layer2
+      addresses:
+      - 192.168.7.250-192.168.7.254
